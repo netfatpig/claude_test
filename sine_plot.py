@@ -3,6 +3,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
+# 配置中文字体
+plt.rcParams['font.sans-serif'] = ['DejaVu Sans', 'WenQuanYi Micro Hei', 'SimHei', 'Arial Unicode MS']
+plt.rcParams['axes.unicode_minus'] = False
+
 def plot_sine():
     # 生成x数据
     x = np.linspace(0, 2 * np.pi, 1000)
@@ -37,7 +41,7 @@ button_frame = tk.Frame(root)
 button_frame.pack(pady=10)
 
 # 创建绘图按钮
-plot_button = tk.Button(button_frame, text='绘制正弦曲线', command=plot_sine,
+plot_button = tk.Button(button_frame, text='Plot Sine Curve', command=plot_sine,
                         font=('Arial', 12), padx=20, pady=10)
 plot_button.pack()
 
